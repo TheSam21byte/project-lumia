@@ -160,7 +160,7 @@ async def run_agent(
                 )
             )
 
-        history.append(types.Content(role="tool", parts=response_parts))
+        history.append(types.Content(role="user", parts=response_parts))
 
     history[:] = _trim_history(history, settings.max_history_messages)
     return (
