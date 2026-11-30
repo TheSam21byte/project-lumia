@@ -1,0 +1,175 @@
+# Project Lumia — Producción para VPS Linux con Docker Compose + Caddy + DuckDNS
+#
+# Arquitectura de seguridad:
+# - Solo `caddy` publica puertos (80 y 443) y gestiona HTTPS automático (Let's Encrypt).
+# - `db` vive únicamente en `db_net` (red interna sin salida a Internet ni puertos públicos).
+# - `lumia-api` vive en `app_net` sin puertos publicados; solo WordPress la consume por red privada.
+# - `wpcli` se ejecuta bajo demanda con `--profile ops` para administración y migración.
+
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-wordpress}
+      MARIADB_USER: ${DB_USER:-wp_lumia}
+      MARIADB_PASSWORD: "${DB_PASSWORD:?Configura DB_PASSWORD en .env}"
+      MARIADB_ROOT_PASSWORD: "${DB_ROOT_PASSWORD:?Configura DB_ROOT_PASSWORD en .env}"
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - db_net
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 20s
+
+  wordpress:
+    image: wordpress:6.7-php8.2-apache
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - "80"
+    environment:
+      DOMAIN: "${DOMAIN:?Configura DOMAIN en .env (ej: project-lumia.duckdns.org)}"
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: ${DB_NAME:-wordpress}
+      WORDPRESS_DB_USER: ${DB_USER:-wp_lumia}
+      WORDPRESS_DB_PASSWORD: "${DB_PASSWORD:?Configura DB_PASSWORD en .env}"
+      WORDPRESS_TABLE_PREFIX: ${WORDPRESS_TABLE_PREFIX:-wp_}
+      LUMIA_API_INTERNAL_URL: ${LUMIA_API_INTERNAL_URL:-http://lumia-api:8000}
+      LUMIA_INTERNAL_SECRET: "${LUMIA_INTERNAL_SECRET:?Configura LUMIA_INTERNAL_SECRET en .env}"
+      WORDPRESS_CONFIG_EXTRA: |
+        $$lumia_remote_ip = $$_SERVER['REMOTE_ADDR'] ?? '';
+        $$lumia_from_private_proxy = (bool) preg_match('/^(10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.|192\.168\.|127\.)/', $$lumia_remote_ip);
+        if ($$lumia_from_private_proxy && isset($$_SERVER['HTTP_X_FORWARDED_PROTO']) && strpos($$_SERVER['HTTP_X_FORWARDED_PROTO'], 'https') !== false) {
+            $$_SERVER['HTTPS'] = 'on';
+            $$_SERVER['SERVER_PORT'] = 443;
+        }
+        $$lumia_domain = getenv('DOMAIN');
+        if ($$lumia_domain) {
+            if (!defined('WP_HOME')) {
+                define('WP_HOME', 'https://' . $$lumia_domain);
+            }
+            if (!defined('WP_SITEURL')) {
+                define('WP_SITEURL', 'https://' . $$lumia_domain);
+            }
+        }
+        if (!defined('FORCE_SSL_ADMIN')) {
+            define('FORCE_SSL_ADMIN', true);
+        }
+        if (!defined('DISALLOW_FILE_EDIT')) {
+            define('DISALLOW_FILE_EDIT', true);
+        }
+    volumes:
+      - wp_data:/var/www/html
+      - ./wordpress/plugins/lumia-chat:/var/www/html/wp-content/plugins/lumia-chat:ro
+    networks:
+      - db_net
+      - app_net
+      - proxy_net
+    healthcheck:
+      test: ["CMD-SHELL", "php -r 'exit(@fsockopen(\"127.0.0.1\", 80) ? 0 : 1);'"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  lumia-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      wordpress:
+        condition: service_healthy
+    expose:
+      - "8000"
+    environment:
+      GEMINI_API_KEY: "${GEMINI_API_KEY:?Configura GEMINI_API_KEY en .env}"
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      GEMINI_TIMEOUT_SECONDS: ${GEMINI_TIMEOUT_SECONDS:-25}
+      GEMINI_MAX_OUTPUT_TOKENS: ${GEMINI_MAX_OUTPUT_TOKENS:-800}
+      WOO_URL: "${WOO_URL:?Configura WOO_URL en .env (recomendado: https://tu-subdominio.duckdns.org)}"
+      WOO_CONSUMER_KEY: "${WOO_CONSUMER_KEY:?Configura WOO_CONSUMER_KEY en .env}"
+      WOO_CONSUMER_SECRET: "${WOO_CONSUMER_SECRET:?Configura WOO_CONSUMER_SECRET en .env}"
+      LUMIA_INTERNAL_SECRET: "${LUMIA_INTERNAL_SECRET:?Configura LUMIA_INTERNAL_SECRET en .env}"
+      LUMIA_CORS_ORIGINS: ${LUMIA_CORS_ORIGINS:-}
+      STORE_NAME: ${STORE_NAME:-Project Lumia}
+      MAX_TOOL_ROUNDS: ${MAX_TOOL_ROUNDS:-5}
+      MAX_HISTORY_MESSAGES: ${MAX_HISTORY_MESSAGES:-12}
+      RATE_LIMIT_REQUESTS: ${RATE_LIMIT_REQUESTS:-20}
+      RATE_LIMIT_WINDOW_SECONDS: ${RATE_LIMIT_WINDOW_SECONDS:-60}
+    networks:
+      - app_net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  caddy:
+    image: caddy:2.9-alpine
+    restart: unless-stopped
+    depends_on:
+      wordpress:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: "${DOMAIN:?Configura DOMAIN en .env}"
+      ACME_EMAIL: "${ACME_EMAIL:?Configura ACME_EMAIL en .env}"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - proxy_net
+    healthcheck:
+      test: ["CMD", "caddy", "validate", "--config", "/etc/caddy/Caddyfile"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  # Servicio auxiliar para operaciones administrativas y migración (no inicia con `up -d`)
+  # Uso: docker compose -f docker-compose.prod.yml --profile ops run --rm wpcli wp ...
+  wpcli:
+    image: wordpress:cli-2.11-php8.2
+    profiles: ["ops"]
+    user: "33:33"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: ${DB_NAME:-wordpress}
+      WORDPRESS_DB_USER: ${DB_USER:-wp_lumia}
+      WORDPRESS_DB_PASSWORD: "${DB_PASSWORD:?Configura DB_PASSWORD en .env}"
+    volumes:
+      - wp_data:/var/www/html
+    networks:
+      - db_net
+    entrypoint: ["php", "-d", "memory_limit=512M", "/usr/local/bin/wp"]
+
+networks:
+  db_net:
+    driver: bridge
+    internal: true
+  app_net:
+    driver: bridge
+  proxy_net:
+    driver: bridge
+
+volumes:
+  db_data:
+  wp_data:
+  caddy_data:
+  caddy_config:

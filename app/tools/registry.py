@@ -8,8 +8,10 @@ from app.connectors.base import StoreConnector
 @dataclass
 class ToolContext:
     connector: StoreConnector
-    role: str  # "cliente" | "dueno"
-    state: dict[str, Any] = field(default_factory=dict)  # estado de la sesión
+    role: str = "cliente"  # En v1 solo se habilita rol "cliente" (solo lectura)
+    verified_customer_id: int | None = None
+    verified_customer_email: str | None = None
+    state: dict[str, Any] = field(default_factory=dict)  # estado efímero del turno (ej. productos encontrados)
 
 
 Handler = Callable[[ToolContext, dict], Awaitable[Any]]
@@ -27,7 +29,7 @@ class Tool:
 _REGISTRY: dict[str, Tool] = {}
 
 
-def tool(name: str, description: str, input_schema: dict, roles=("cliente", "dueno")):
+def tool(name: str, description: str, input_schema: dict, roles=("cliente",)):
     def deco(fn: Handler) -> Handler:
         _REGISTRY[name] = Tool(name, description, input_schema, fn, tuple(roles))
         return fn
@@ -44,11 +46,15 @@ def schemas_for(role: str) -> list[dict]:
     ]
 
 
-async def run_tool(name: str, args: dict, ctx: ToolContext) -> Any:
+def registered_tool_names(role: str = "cliente") -> list[str]:
+    return [t.name for t in _REGISTRY.values() if role in t.roles]
+
+
+async def run_tool(name: str, args: dict | None, ctx: ToolContext) -> Any:
     t = _REGISTRY.get(name)
     if not t or ctx.role not in t.roles:  # doble control: nunca confiar solo en el LLM
         return {"error": "Herramienta no disponible."}
     try:
-        return await t.handler(ctx, args)
-    except Exception as e:  # el LLM recibe el error y puede explicarlo o derivar
-        return {"error": f"Falló la herramienta: {type(e).__name__}"}
+        return await t.handler(ctx, args or {})
+    except Exception as e:  # el LLM recibe solo el tipo de error, sin detalles internos ni secretos
+        return {"error": f"No se pudo consultar la tienda en este momento ({type(e).__name__})."}

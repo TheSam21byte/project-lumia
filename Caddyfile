@@ -1,0 +1,25 @@
+{
+	email {$ACME_EMAIL}
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+
+	# Bloquear acceso web directo a archivos sensibles de WordPress
+	@blocked {
+		path /wp-config.php /xmlrpc.php /.htaccess /.env /readme.html /license.txt
+	}
+	respond @blocked 403
+
+	# Cabeceras de seguridad compatibles con WooCommerce y Mercado Pago
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "SAMEORIGIN"
+		-Server
+	}
+
+	# Proxy inverso exclusivamente hacia WordPress (lumia-api permanece privada)
+	# Caddy envía automáticamente X-Forwarded-Proto, X-Forwarded-For y X-Forwarded-Host
+	reverse_proxy wordpress:80
+}

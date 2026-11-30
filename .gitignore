@@ -1,0 +1,35 @@
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Claves privadas y certificados
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Backups y archivos temporales
+backups/
+*.sql
+*.sql.gz
+*.tar.gz
+*.zip
+*.bak
+*.tmp
+*.log
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
