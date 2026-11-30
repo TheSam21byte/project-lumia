@@ -1,0 +1,57 @@
+# WordPress + WooCommerce local para Project Lumia
+# Uso: docker compose up -d   →  http://localhost:8080  (admin / admin123)
+# Las claves de la API se imprimen con: docker compose logs wpcli
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: wp_pass
+      MARIADB_ROOT_PASSWORD: root_pass
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  wordpress:
+    image: wordpress:6-php8.2-apache
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp_pass
+    volumes:
+      - wp_data:/var/www/html
+
+  # Contenedor de un solo uso: instala WP, WooCommerce, productos y claves API
+  wpcli:
+    image: wordpress:cli
+    user: "33:33"
+    depends_on:
+      - wordpress
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp_pass
+    volumes:
+      - wp_data:/var/www/html
+      - ./docker/setup.sh:/setup.sh:ro
+      - ./docker/create_keys.php:/create_keys.php:ro
+    command: ["sh", "/setup.sh"]
+    restart: "no"
+
+volumes:
+  db_data:
+  wp_data:
