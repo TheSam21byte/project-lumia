@@ -1,0 +1,12 @@
+services:
+  caddy:
+    profiles:
+      - usar-caddy
+
+  wordpress:
+    ports:
+      - "127.0.0.1:8081:80"
+
+volumes:
+  wp_data:
+    name: lumiastore_wp_data_v715
