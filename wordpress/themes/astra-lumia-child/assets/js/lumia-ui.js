@@ -1,7 +1,7 @@
 /**
- * Tienda Lumia — Mejoras de UI no invasivas para el widget Lumia Chat.
- * Agrega placeholder útil y chips de sugerencias rápidas reutilizando el
- * envío nativo del plugin lumia-chat sin modificar su lógica ni seguridad.
+ * Lumia Tech — Mejoras de UI no invasivas para el widget Lumia Chat.
+ * - Agrega placeholder útil y chips de sugerencias rápidas reutilizando el submit nativo.
+ * - Conecta los botones [data-lumia-open-chat] (portada y footer) al widget existente sin crear un segundo chatbot.
  */
 (function () {
   "use strict";
@@ -52,7 +52,29 @@
     form.parentNode.insertBefore(bar, form);
   }
 
+  function openExistingLumiaChat() {
+    const floating = document.querySelector('[data-lumia-widget="floating"]');
+    if (!floating) {
+      return;
+    }
+    const fab = floating.querySelector(".lumia-chat-fab");
+    const panel = floating.querySelector(".lumia-chat-panel");
+    const input = floating.querySelector(".lumia-chat-input");
+
+    if (panel && panel.hidden && fab) {
+      fab.click();
+    } else if (input) {
+      input.focus();
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll("[data-lumia-widget]").forEach(enhanceWidget);
+
+    document.querySelectorAll("[data-lumia-open-chat]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        openExistingLumiaChat();
+      });
+    });
   });
 })();

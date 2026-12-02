@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Tienda Lumia — Estilos de Portada (front-page.php) y Ofertas (page-ofertas.php)
-   Estética minimalista de e-commerce tecnológico premium
+   Lumia Tech — Portada Editorial Minimalista (Inspirada en arquitectura DA Store)
+   Fondo blanco predominante, espacios amplios, cards uniformes y responsive
    ========================================================================== */
 
 body.lumia-front-page .site-content .ast-container {
@@ -11,87 +11,128 @@ body.lumia-front-page .site-content .ast-container {
 
 .lumia-home-main {
   width: 100%;
+  background: var(--lumia-white);
   overflow-x: clip;
 }
 
 /* --------------------------------------------------------------------------
-   1. Hero Full-Width
+   1. Hero Principal Full-Width (limpio, fondo claro + producto real protagonista)
    -------------------------------------------------------------------------- */
-.lumia-home-hero {
-  position: relative;
-  min-height: clamp(460px, 62vh, 620px);
-  display: flex;
+.lumia-hero-v2 {
+  background: linear-gradient(180deg, var(--lumia-surface) 0%, var(--lumia-white) 100%);
+  border-bottom: 1px solid var(--lumia-border);
+  padding-block: clamp(2.5rem, 5vw, 4.75rem);
+}
+
+.lumia-hero-v2__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(2rem, 4vw, 4rem);
   align-items: center;
-  background-color: var(--lumia-navy);
-  overflow: hidden;
 }
 
-.lumia-home-hero__bg {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: right center;
-  background-repeat: no-repeat;
-  pointer-events: none;
-}
-
-.lumia-home-hero__inner {
-  position: relative;
-  z-index: 2;
-  padding-block: clamp(3.25rem, 6vw, 5.5rem);
-}
-
-.lumia-home-hero__content {
-  max-width: 610px;
-}
-
-.lumia-pill {
-  display: inline-flex;
-  align-items: center;
-  background: rgba(56, 189, 248, 0.14);
-  color: var(--lumia-cyan);
-  border: 1px solid rgba(56, 189, 248, 0.34);
-  border-radius: var(--lumia-radius-pill);
-  padding: 0.35rem 0.95rem;
+.lumia-hero-v2__kicker {
+  display: inline-block;
+  color: var(--lumia-electric);
   font-size: var(--lumia-text-xs);
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-bottom: var(--lumia-space-5);
+  margin-bottom: 0.85rem;
 }
 
-.lumia-home-hero__title {
-  color: var(--lumia-white) !important;
-  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+.lumia-hero-v2__title {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 4vw, 3.25rem);
   line-height: 1.08;
   letter-spacing: -0.03em;
-  margin: 0 0 var(--lumia-space-5);
+  color: var(--lumia-navy);
 }
 
-.lumia-home-hero__subtitle {
-  color: #cbd5e1;
-  font-size: clamp(1rem, 1.4vw, 1.15rem);
+.lumia-hero-v2__subtitle {
+  margin: 0 0 1.85rem;
+  font-size: clamp(0.98rem, 1.3vw, 1.1rem);
   line-height: 1.6;
-  margin: 0 0 var(--lumia-space-8);
+  color: var(--lumia-muted);
   max-width: 52ch;
 }
 
-.lumia-home-hero__actions {
+.lumia-hero-v2__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.9rem;
+  gap: 0.85rem;
+}
+
+.lumia-hero-v2__stage {
+  background: var(--lumia-white);
+  border: 1px solid var(--lumia-border);
+  border-radius: var(--lumia-radius-xl);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.lumia-hero-v2__img {
+  width: 100%;
+  max-height: 360px;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  display: block;
+}
+
+.lumia-hero-v2__caption {
+  width: 100%;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--lumia-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.lumia-hero-v2__caption-name {
+  font-weight: 600;
+  color: var(--lumia-navy);
+}
+
+.lumia-hero-v2__caption-price {
+  font-weight: 700;
+  color: var(--lumia-electric);
+}
+
+.lumia-hero-v2__caption-price del {
+  color: var(--lumia-muted);
+  font-weight: 400;
+  margin-right: 0.35rem;
+}
+
+.lumia-hero-v2__caption-price ins {
+  text-decoration: none;
 }
 
 /* --------------------------------------------------------------------------
    2. Secciones y encabezados
    -------------------------------------------------------------------------- */
 .lumia-home-section {
-  padding-block: clamp(3rem, 5.5vw, 5rem);
+  padding-block: clamp(2.75rem, 5vw, 4.5rem);
+}
+
+.lumia-home-section--compact {
+  padding-block: clamp(2rem, 3.5vw, 3rem);
 }
 
 .lumia-home-section--tinted {
   background-color: var(--lumia-surface);
   border-block: 1px solid var(--lumia-border);
+}
+
+.lumia-home-section--sale {
+  background-color: #f8fbff;
+  border-block: 1px solid #dbeafe;
 }
 
 .lumia-section-head {
@@ -100,7 +141,7 @@ body.lumia-front-page .site-content .ast-container {
   align-items: flex-end;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  margin-bottom: clamp(1.5rem, 2.5vw, 2.25rem);
 }
 
 .lumia-kicker {
@@ -110,117 +151,278 @@ body.lumia-front-page .site-content .ast-container {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.35rem;
+}
+
+.lumia-kicker--sale {
+  color: var(--lumia-danger);
 }
 
 .lumia-heading {
-  font-size: clamp(1.6rem, 2.8vw, 2.25rem);
   margin: 0;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
   color: var(--lumia-navy);
+}
+
+.lumia-section-desc {
+  margin: 0.35rem 0 0;
+  font-size: 0.92rem;
+  color: var(--lumia-muted);
 }
 
 .lumia-link-arrow {
   color: var(--lumia-electric);
   font-weight: 600;
-  font-size: 0.9375rem;
+  font-size: 0.92rem;
   text-decoration: none;
 }
 
 .lumia-link-arrow:hover {
-  color: var(--lumia-electric-hover);
   text-decoration: underline;
 }
 
 /* --------------------------------------------------------------------------
-   3. Categorías destacadas
+   3. Banners Secundarios (2 columnas desktop, apilados en móvil)
    -------------------------------------------------------------------------- */
-.lumia-cat-grid {
+.lumia-banners-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--lumia-space-5);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
 }
 
-.lumia-cat-tile {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 175px;
-  padding: var(--lumia-space-6);
-  background: var(--lumia-surface);
-  border: 1px solid var(--lumia-border);
-  border-radius: var(--lumia-radius-lg);
+.lumia-promo-banner {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--lumia-radius-xl);
   text-decoration: none;
-  color: inherit;
+  overflow: hidden;
+  border: 1px solid var(--lumia-border);
 }
 
-.lumia-cat-tile:hover {
-  background: var(--lumia-white);
-  border-color: var(--lumia-electric);
-  transform: translateY(-4px);
-  box-shadow: var(--lumia-shadow-md);
+.lumia-promo-banner--dark {
+  background: linear-gradient(135deg, var(--lumia-navy) 0%, #152544 100%);
+  border-color: transparent;
+  color: var(--lumia-white);
 }
 
-.lumia-cat-tile__count {
-  font-size: var(--lumia-text-xs);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--lumia-muted);
-}
-
-.lumia-cat-tile__title {
-  margin: 0.5rem 0 0.35rem;
-  font-size: 1.2rem;
+.lumia-promo-banner--light {
+  background: var(--lumia-surface);
   color: var(--lumia-navy);
 }
 
-.lumia-cat-tile__desc {
-  margin: 0 0 0.75rem;
-  font-size: var(--lumia-text-sm);
-  color: var(--lumia-muted);
+.lumia-promo-banner:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--lumia-shadow-md);
 }
 
-.lumia-cat-tile__cta {
-  margin-top: auto;
-  font-size: var(--lumia-text-sm);
-  font-weight: 600;
+.lumia-promo-banner__kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.lumia-promo-banner--dark .lumia-promo-banner__kicker {
+  color: var(--lumia-cyan);
+}
+
+.lumia-promo-banner--light .lumia-promo-banner__kicker {
   color: var(--lumia-electric);
 }
 
-/* --------------------------------------------------------------------------
-   4. Marcas
-   -------------------------------------------------------------------------- */
-.lumia-brands-section {
-  padding-block: clamp(2rem, 4vw, 3rem);
-  border-bottom: 1px solid var(--lumia-border);
+.lumia-promo-banner__title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  color: inherit !important;
 }
 
-.lumia-brands-label {
-  text-align: center;
-  font-size: var(--lumia-text-xs);
+.lumia-promo-banner__desc {
+  margin: 0 0 1rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+.lumia-promo-banner__cta {
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--lumia-muted);
-  margin: 0 0 var(--lumia-space-5);
 }
 
+.lumia-promo-banner--dark .lumia-promo-banner__cta {
+  color: var(--lumia-cyan);
+}
+
+.lumia-promo-banner--light .lumia-promo-banner__cta {
+  color: var(--lumia-electric);
+}
+
+.lumia-promo-banner__media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border-radius: var(--lumia-radius-md);
+  background: rgba(255, 255, 255, 0.94);
+  padding: 0.65rem;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   4. Grid y Tarjetas Uniformes de Productos (Novedades, Colecciones, Ofertas)
+   -------------------------------------------------------------------------- */
+.lumia-products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.lumia-pcard {
+  background: var(--lumia-white);
+  border: 1px solid var(--lumia-border);
+  border-radius: var(--lumia-radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--lumia-transition), border-color var(--lumia-transition),
+    box-shadow var(--lumia-transition);
+}
+
+.lumia-pcard:hover {
+  transform: translateY(-3px);
+  border-color: rgba(37, 99, 235, 0.45);
+  box-shadow: var(--lumia-shadow-sm);
+}
+
+.lumia-pcard__media {
+  position: relative;
+  display: block;
+  background: var(--lumia-surface);
+  padding: 1rem;
+}
+
+.lumia-pcard__img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  display: block;
+}
+
+.lumia-pcard__badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--lumia-danger);
+  color: var(--lumia-white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--lumia-radius-pill);
+}
+
+.lumia-pcard__body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.lumia-pcard__title {
+  margin: 0 0 0.5rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.38;
+}
+
+.lumia-pcard__title a {
+  color: var(--lumia-navy);
+  text-decoration: none;
+}
+
+.lumia-pcard__title a:hover {
+  color: var(--lumia-electric);
+}
+
+.lumia-pcard__price {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--lumia-navy);
+  margin-bottom: 0.5rem;
+}
+
+.lumia-pcard__price del {
+  color: var(--lumia-muted);
+  font-size: 0.84rem;
+  font-weight: 400;
+  margin-right: 0.35rem;
+}
+
+.lumia-pcard__price ins {
+  color: var(--lumia-electric);
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.lumia-pcard__meta {
+  margin-bottom: 0.85rem;
+}
+
+.lumia-pcard__stock {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--lumia-radius-pill);
+}
+
+.lumia-pcard__stock--in {
+  background: var(--lumia-success-bg);
+  color: var(--lumia-success);
+}
+
+.lumia-pcard__stock--out {
+  background: var(--lumia-danger-bg);
+  color: var(--lumia-danger);
+}
+
+.lumia-pcard__cta {
+  margin-top: auto;
+  display: block;
+  text-align: center;
+  padding: 0.62rem 0.9rem;
+  border-radius: var(--lumia-btn-radius);
+  background: var(--lumia-navy);
+  color: var(--lumia-white);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lumia-pcard__cta:hover {
+  background: var(--lumia-electric);
+  color: var(--lumia-white);
+}
+
+/* --------------------------------------------------------------------------
+   5. Marcas reales
+   -------------------------------------------------------------------------- */
 .lumia-brands-row {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.85rem;
+  gap: 0.75rem;
 }
 
 .lumia-brand-pill {
-  padding: 0.65rem 1.4rem;
+  padding: 0.6rem 1.35rem;
   background: var(--lumia-surface);
   border: 1px solid var(--lumia-border);
   border-radius: var(--lumia-radius-pill);
   color: var(--lumia-navy);
   font-weight: 700;
-  font-size: 0.9375rem;
-  letter-spacing: 0.02em;
+  font-size: 0.9rem;
   text-decoration: none;
 }
 
@@ -228,92 +430,165 @@ body.lumia-front-page .site-content .ast-container {
   background: var(--lumia-navy);
   border-color: var(--lumia-navy);
   color: var(--lumia-white);
-  transform: translateY(-2px);
 }
 
 /* --------------------------------------------------------------------------
-   5. Beneficios
+   6. Asesoría Inteligente (Lumia IA)
+   -------------------------------------------------------------------------- */
+.lumia-ai-banner {
+  background: linear-gradient(135deg, var(--lumia-navy) 0%, #15264a 100%);
+  color: var(--lumia-white);
+  border-radius: var(--lumia-radius-xl);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.lumia-ai-banner__copy {
+  max-width: 600px;
+}
+
+.lumia-ai-banner__title {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  color: var(--lumia-white) !important;
+}
+
+.lumia-ai-banner__text {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+/* --------------------------------------------------------------------------
+   7. Ubicación y Contacto
+   -------------------------------------------------------------------------- */
+.lumia-location-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: center;
+}
+
+.lumia-location-text {
+  margin: 0.75rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--lumia-ink-secondary);
+}
+
+.lumia-location-cta {
+  margin: 1.25rem 0 0;
+}
+
+.lumia-map-frame {
+  width: 100%;
+  height: 400px;
+  border: 1px solid var(--lumia-border);
+  border-radius: var(--lumia-radius-lg);
+  display: block;
+  background: var(--lumia-white);
+}
+
+.lumia-map-placeholder {
+  background: var(--lumia-white);
+  border: 1px dashed var(--lumia-border-strong);
+  border-radius: var(--lumia-radius-lg);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.lumia-map-placeholder__badge {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--lumia-electric-soft);
+  color: var(--lumia-electric);
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--lumia-radius-pill);
+}
+
+.lumia-map-placeholder__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--lumia-navy);
+}
+
+.lumia-map-placeholder__note {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--lumia-muted);
+}
+
+/* --------------------------------------------------------------------------
+   8. Beneficios
    -------------------------------------------------------------------------- */
 .lumia-benefits-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--lumia-space-5);
+  gap: 1.25rem;
 }
 
 .lumia-benefit-item {
-  background: var(--lumia-white);
+  background: var(--lumia-surface);
   border: 1px solid var(--lumia-border);
   border-radius: var(--lumia-radius-lg);
-  padding: var(--lumia-space-6);
-  box-shadow: var(--lumia-shadow-xs);
-}
-
-.lumia-benefit-item__icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: var(--lumia-electric-soft);
-  color: var(--lumia-electric);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 1.05rem;
-  margin-bottom: var(--lumia-space-4);
+  padding: 1.35rem;
 }
 
 .lumia-benefit-item h3 {
-  font-size: 1.05rem;
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+  color: var(--lumia-navy);
 }
 
 .lumia-benefit-item p {
   margin: 0;
-  font-size: var(--lumia-text-sm);
-  color: var(--lumia-muted);
+  font-size: 0.875rem;
   line-height: 1.55;
-}
-
-/* --------------------------------------------------------------------------
-   6. Banner Ofertas (page-ofertas.php)
-   -------------------------------------------------------------------------- */
-.lumia-ofertas-banner {
-  background: var(--lumia-surface);
-  border-bottom: 1px solid var(--lumia-border);
-  padding-block: clamp(2.5rem, 5vw, 4rem);
-}
-
-.lumia-empty-note {
   color: var(--lumia-muted);
-  margin-bottom: var(--lumia-space-5);
 }
 
 /* --------------------------------------------------------------------------
    Responsive
    -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
-  .lumia-cat-grid,
+  .lumia-hero-v2__grid,
+  .lumia-location-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lumia-products-grid,
   .lumia-benefits-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .lumia-home-hero__bg {
-    opacity: 0.45;
-  }
 }
 
-@media (max-width: 640px) {
-  .lumia-cat-grid,
+@media (max-width: 767px) {
+  .lumia-banners-grid,
+  .lumia-promo-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .lumia-products-grid,
   .lumia-benefits-grid {
     grid-template-columns: 1fr;
   }
 
-  .lumia-home-hero {
-    min-height: 440px;
+  .lumia-hero-v2__actions .lumia-cta-primary,
+  .lumia-hero-v2__actions .lumia-cta-outline {
+    width: 100%;
   }
 
-  .lumia-home-hero__actions .lumia-cta-primary,
-  .lumia-home-hero__actions .lumia-cta-ghost {
-    width: 100%;
+  .lumia-map-frame {
+    height: 280px;
   }
 }
