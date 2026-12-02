@@ -1,0 +1,221 @@
+/* ==========================================================================
+   Tienda Lumia — Mega Menú Dinámico (Escritorio en columnas + Acordeón móvil)
+   ========================================================================== */
+
+/* Centrar el navbar (Shop · Cart · My account) en escritorio manteniendo el logo a la izquierda */
+@media (min-width: 922px) {
+  body.lumia-tech-theme .ast-primary-header-bar .ast-builder-grid-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+
+  body.lumia-tech-theme .ast-primary-header-bar .site-header-primary-section-left {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  body.lumia-tech-theme .ast-primary-header-bar .site-header-primary-section-right {
+    grid-column: 2;
+    justify-self: center;
+  }
+}
+
+body.lumia-tech-theme .lumia-nav-menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+body.lumia-tech-theme .lumia-nav-item {
+  position: relative;
+}
+
+.lumia-nav-shop-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.lumia-mega-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--lumia-radius-pill);
+  background: transparent;
+  color: var(--lumia-ink-secondary);
+  cursor: pointer;
+  transition: background-color var(--lumia-transition), color var(--lumia-transition),
+    transform var(--lumia-transition);
+}
+
+.lumia-mega-toggle:hover,
+.lumia-mega-toggle:focus-visible {
+  background: var(--lumia-electric-soft);
+  color: var(--lumia-electric);
+  outline: 2px solid var(--lumia-electric);
+  outline-offset: 2px;
+}
+
+.lumia-mega-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+/* Panel Mega Menú en Escritorio */
+.lumia-mega-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9990;
+  min-width: min(680px, 86vw);
+  background: var(--lumia-white);
+  border: 1px solid var(--lumia-border);
+  border-radius: var(--lumia-radius-lg);
+  box-shadow: 0 24px 56px rgba(11, 18, 32, 0.14);
+  padding: 1.5rem;
+}
+
+.lumia-mega-panel[hidden] {
+  display: none;
+}
+
+.lumia-mega-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 1.5rem;
+}
+
+.lumia-mega-col__title,
+.lumia-mega-col__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--lumia-navy);
+  text-decoration: none;
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.65rem;
+  border-bottom: 1px solid var(--lumia-border);
+}
+
+.lumia-mega-col__title:hover,
+.lumia-mega-col__title:focus-visible {
+  color: var(--lumia-electric);
+}
+
+.lumia-mega-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.lumia-mega-list li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: var(--lumia-radius-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--lumia-ink-secondary);
+  text-decoration: none;
+}
+
+.lumia-mega-list li a:hover,
+.lumia-mega-list li a:focus-visible {
+  background: var(--lumia-electric-soft);
+  color: var(--lumia-electric);
+}
+
+.lumia-mega-count {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--lumia-muted);
+  background: var(--lumia-surface-alt);
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--lumia-radius-pill);
+}
+
+.lumia-mega-footer {
+  margin-top: 1.25rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--lumia-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.lumia-mega-all {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--lumia-electric);
+  text-decoration: none;
+}
+
+.lumia-mega-all:hover {
+  text-decoration: underline;
+}
+
+.lumia-mega-sale {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--lumia-navy);
+  background: var(--lumia-electric-soft);
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--lumia-radius-pill);
+  text-decoration: none;
+}
+
+.lumia-mega-sale:hover {
+  background: var(--lumia-electric);
+  color: var(--lumia-white);
+}
+
+/* Acordeón en móvil / tablet */
+@media (max-width: 921px) {
+  body.lumia-tech-theme .lumia-nav-menu {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+  }
+
+  .lumia-nav-shop-wrap {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .lumia-mega-panel {
+    position: static;
+    left: auto;
+    transform: none;
+    min-width: 0;
+    width: 100%;
+    margin-top: 0.4rem;
+    padding: 0.9rem;
+    box-shadow: none;
+    background: var(--lumia-surface);
+  }
+
+  .lumia-mega-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
