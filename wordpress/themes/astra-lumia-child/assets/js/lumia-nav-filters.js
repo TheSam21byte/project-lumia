@@ -92,6 +92,15 @@
           btn.focus();
         }
       });
+
+      item.addEventListener("focusout", function (ev) {
+        if (isMobileViewport()) {
+          return;
+        }
+        if (!panel.hidden && ev.relatedTarget && !item.contains(ev.relatedTarget)) {
+          setOpen(item, false);
+        }
+      });
     });
 
     // Cerrar al hacer clic fuera
