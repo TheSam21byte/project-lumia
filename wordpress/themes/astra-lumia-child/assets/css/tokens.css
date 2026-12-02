@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Lumia Tech — Design System Tokens
+   Paleta: Azul oscuro, azul eléctrico, blanco y gris claro
+   ========================================================================== */
+
+:root {
+  /* Colores principales */
+  --lumia-navy: #0b1220;
+  --lumia-navy-soft: #111c33;
+  --lumia-navy-elevated: #172542;
+  --lumia-electric: #2563eb;
+  --lumia-electric-hover: #1d4ed8;
+  --lumia-electric-soft: #eff6ff;
+  --lumia-cyan: #38bdf8;
+
+  /* Neutros y superficies */
+  --lumia-white: #ffffff;
+  --lumia-bg: #ffffff;
+  --lumia-surface: #f8fafc;
+  --lumia-surface-alt: #f1f5f9;
+  --lumia-border: #e2e8f0;
+  --lumia-border-strong: #cbd5e1;
+
+  /* Texto */
+  --lumia-ink: #0f172a;
+  --lumia-ink-secondary: #334155;
+  --lumia-muted: #64748b;
+  --lumia-ink-on-dark: #f8fafc;
+  --lumia-muted-on-dark: #cbd5e1;
+
+  /* Estados comerciales */
+  --lumia-success: #15803d;
+  --lumia-success-bg: #dcfce7;
+  --lumia-danger: #dc2626;
+  --lumia-danger-bg: #fee2e2;
+  --lumia-warning: #b45309;
+  --lumia-warning-bg: #fef3c7;
+
+  /* Tipografía */
+  --lumia-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --lumia-text-xs: 0.75rem;
+  --lumia-text-sm: 0.875rem;
+  --lumia-text-base: 1rem;
+  --lumia-text-lg: 1.125rem;
+  --lumia-text-xl: 1.375rem;
+  --lumia-text-2xl: clamp(1.5rem, 2.4vw, 2rem);
+  --lumia-text-hero: clamp(2rem, 4vw, 3.125rem);
+
+  /* Espaciados */
+  --lumia-space-1: 0.25rem;
+  --lumia-space-2: 0.5rem;
+  --lumia-space-3: 0.75rem;
+  --lumia-space-4: 1rem;
+  --lumia-space-5: 1.25rem;
+  --lumia-space-6: 1.5rem;
+  --lumia-space-8: 2rem;
+  --lumia-space-10: 2.5rem;
+  --lumia-space-12: 3rem;
+  --lumia-space-16: 4rem;
+  --lumia-container-max: 1240px;
+
+  /* Bordes y radios */
+  --lumia-radius-sm: 8px;
+  --lumia-radius-md: 12px;
+  --lumia-radius-lg: 16px;
+  --lumia-radius-xl: 24px;
+  --lumia-radius-pill: 999px;
+
+  /* Sombras */
+  --lumia-shadow-xs: 0 1px 2px rgba(11, 18, 32, 0.05);
+  --lumia-shadow-sm: 0 4px 12px rgba(11, 18, 32, 0.06);
+  --lumia-shadow-md: 0 12px 28px rgba(11, 18, 32, 0.1);
+  --lumia-shadow-lg: 0 20px 44px rgba(11, 18, 32, 0.16);
+  --lumia-shadow-electric: 0 10px 24px rgba(37, 99, 235, 0.28);
+
+  /* Botones */
+  --lumia-btn-py: 0.75rem;
+  --lumia-btn-px: 1.35rem;
+  --lumia-btn-radius: 10px;
+
+  /* Transiciones */
+  --lumia-transition: 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}

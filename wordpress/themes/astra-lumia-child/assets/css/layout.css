@@ -1,0 +1,282 @@
+/* ==========================================================================
+   Tienda Lumia — Layout Global, Top Bar Oscura, Header Blanco Limpio & WhatsApp
+   ========================================================================== */
+
+body.lumia-tech-theme {
+  font-family: var(--lumia-font-sans);
+  color: var(--lumia-ink);
+  background-color: var(--lumia-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body.lumia-tech-theme h1,
+body.lumia-tech-theme h2,
+body.lumia-tech-theme h3,
+body.lumia-tech-theme h4 {
+  color: var(--lumia-navy);
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+body.lumia-tech-theme a {
+  transition: color var(--lumia-transition), background-color var(--lumia-transition),
+    border-color var(--lumia-transition), transform var(--lumia-transition),
+    box-shadow var(--lumia-transition);
+}
+
+.lumia-container {
+  width: 100%;
+  max-width: var(--lumia-container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+}
+
+/* --------------------------------------------------------------------------
+   1. Top bar superior oscura con mensaje promocional
+   -------------------------------------------------------------------------- */
+.lumia-topbar {
+  background-color: var(--lumia-navy);
+  color: var(--lumia-ink-on-dark);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.lumia-topbar__inner {
+  max-width: var(--lumia-container-max);
+  margin-inline: auto;
+  padding: 0.55rem clamp(1rem, 3vw, 2rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  text-align: center;
+}
+
+.lumia-topbar__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lumia-cyan);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+  flex-shrink: 0;
+}
+
+.lumia-topbar__text {
+  margin: 0;
+  color: #e2e8f0;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* --------------------------------------------------------------------------
+   2. Header moderno blanco / muy claro (Astra compatible)
+   -------------------------------------------------------------------------- */
+body.lumia-tech-theme .site-header,
+body.lumia-tech-theme .ast-primary-header-bar {
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--lumia-border);
+  box-shadow: 0 1px 10px rgba(11, 18, 32, 0.04);
+}
+
+body.lumia-tech-theme .site-header .site-title a,
+body.lumia-tech-theme .site-header .ast-site-identity .site-title a {
+  color: var(--lumia-navy);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+body.lumia-tech-theme .site-header .main-header-menu .menu-link,
+body.lumia-tech-theme .site-header .ast-nav-menu .menu-link {
+  color: var(--lumia-ink-secondary);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--lumia-radius-pill);
+}
+
+body.lumia-tech-theme .site-header .main-header-menu .menu-link:hover,
+body.lumia-tech-theme .site-header .main-header-menu .current-menu-item > .menu-link,
+body.lumia-tech-theme .site-header .ast-nav-menu .menu-link:hover,
+body.lumia-tech-theme .site-header .ast-nav-menu .current-menu-item > .menu-link {
+  color: var(--lumia-electric);
+  background-color: var(--lumia-electric-soft);
+}
+
+body.lumia-tech-theme .ast-mobile-header-wrap .ast-primary-header-bar {
+  background-color: var(--lumia-white);
+}
+
+body.lumia-tech-theme .ast-mobile-menu-trigger-minimal,
+body.lumia-tech-theme .ast-button-wrap .menu-toggle {
+  color: var(--lumia-navy);
+}
+
+/* --------------------------------------------------------------------------
+   3. Botones globales y bloques Gutenberg
+   -------------------------------------------------------------------------- */
+.lumia-btn-primary .wp-block-button__link,
+.lumia-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--lumia-electric);
+  color: var(--lumia-white);
+  border: 1px solid transparent;
+  border-radius: var(--lumia-radius-pill);
+  padding: 0.85rem 1.75rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  box-shadow: var(--lumia-shadow-electric);
+}
+
+.lumia-btn-primary .wp-block-button__link:hover,
+.lumia-cta-primary:hover {
+  background: var(--lumia-electric-hover);
+  color: var(--lumia-white);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(37, 99, 235, 0.34);
+}
+
+.lumia-btn-secondary .wp-block-button__link,
+.lumia-cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--lumia-white);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--lumia-radius-pill);
+  padding: 0.85rem 1.6rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.lumia-btn-secondary .wp-block-button__link:hover,
+.lumia-cta-ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--lumia-cyan);
+  color: var(--lumia-white);
+}
+
+/* --------------------------------------------------------------------------
+   4. Footer oscuro elegante
+   -------------------------------------------------------------------------- */
+body.lumia-tech-theme .site-footer,
+.lumia-footer {
+  background-color: var(--lumia-navy);
+  color: var(--lumia-muted-on-dark);
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+body.lumia-tech-theme .site-footer h2,
+body.lumia-tech-theme .site-footer h3,
+body.lumia-tech-theme .site-footer h4,
+.lumia-footer h2,
+.lumia-footer h3,
+.lumia-footer h4 {
+  color: var(--lumia-white);
+}
+
+body.lumia-tech-theme .site-footer a,
+.lumia-footer a {
+  color: var(--lumia-muted-on-dark);
+  text-decoration: none;
+}
+
+body.lumia-tech-theme .site-footer a:hover,
+.lumia-footer a:hover {
+  color: var(--lumia-cyan);
+}
+
+/* Footer legal de solo texto */
+.lumia-legal-footer {
+  background-color: var(--lumia-navy);
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  padding-block: 1.15rem;
+}
+
+.lumia-legal-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--lumia-muted-on-dark);
+}
+
+.lumia-legal-footer__inner a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.lumia-legal-footer__inner a:hover,
+.lumia-legal-footer__inner a:focus-visible {
+  color: var(--lumia-cyan);
+  text-decoration: underline;
+}
+
+.lumia-legal-footer__sep {
+  color: #64748b;
+}
+
+/* --------------------------------------------------------------------------
+   5. Botón flotante de WhatsApp (coexiste limpiamente con Lumia Chat)
+   -------------------------------------------------------------------------- */
+.lumia-whatsapp-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 84px;
+  z-index: 99985;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #16a34a;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 11px 16px;
+  border-radius: var(--lumia-radius-pill);
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgba(22, 163, 74, 0.32);
+}
+
+.lumia-whatsapp-fab:hover,
+.lumia-whatsapp-fab:focus-visible {
+  background: #15803d;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(22, 163, 74, 0.4);
+  outline: 2px solid #86efac;
+  outline-offset: 2px;
+}
+
+.lumia-whatsapp-fab__icon {
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .lumia-topbar__inner {
+    font-size: 0.75rem;
+    padding-block: 0.45rem;
+  }
+
+  .lumia-whatsapp-fab {
+    right: 12px;
+    bottom: 72px;
+    padding: 12px;
+    border-radius: 50%;
+  }
+
+  .lumia-whatsapp-fab__label {
+    display: none;
+  }
+}

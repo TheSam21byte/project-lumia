@@ -1,0 +1,142 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "1200px",
+      "wideSize": "1320px"
+    },
+    "color": {
+      "custom": true,
+      "defaultPalette": false,
+      "palette": [
+        {
+          "slug": "lumia-navy",
+          "color": "#0B1220",
+          "name": "Lumia Azul Oscuro"
+        },
+        {
+          "slug": "lumia-navy-soft",
+          "color": "#111C33",
+          "name": "Lumia Azul Pizarra"
+        },
+        {
+          "slug": "lumia-electric",
+          "color": "#2563EB",
+          "name": "Lumia Azul Eléctrico"
+        },
+        {
+          "slug": "lumia-electric-dark",
+          "color": "#1D4ED8",
+          "name": "Lumia Azul Eléctrico Intenso"
+        },
+        {
+          "slug": "lumia-cyan",
+          "color": "#38BDF8",
+          "name": "Lumia Cian Tecnológico"
+        },
+        {
+          "slug": "lumia-white",
+          "color": "#FFFFFF",
+          "name": "Blanco Puro"
+        },
+        {
+          "slug": "lumia-surface",
+          "color": "#F8FAFC",
+          "name": "Gris Claro Superficie"
+        },
+        {
+          "slug": "lumia-surface-alt",
+          "color": "#F1F5F9",
+          "name": "Gris Claro Suave"
+        },
+        {
+          "slug": "lumia-border",
+          "color": "#E2E8F0",
+          "name": "Borde Sutil"
+        },
+        {
+          "slug": "lumia-ink",
+          "color": "#0F172A",
+          "name": "Texto Principal"
+        },
+        {
+          "slug": "lumia-muted",
+          "color": "#475569",
+          "name": "Texto Secundario"
+        }
+      ]
+    },
+    "typography": {
+      "fluid": true,
+      "fontFamilies": [
+        {
+          "fontFamily": "\"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif",
+          "slug": "lumia-sans",
+          "name": "Lumia Sans"
+        }
+      ],
+      "fontSizes": [
+        { "slug": "small", "size": "0.875rem", "name": "Pequeño" },
+        { "slug": "medium", "size": "1rem", "name": "Base" },
+        { "slug": "large", "size": "1.25rem", "name": "Grande" },
+        { "slug": "x-large", "size": "1.75rem", "name": "Extra Grande" },
+        { "slug": "xx-large", "size": "2.5rem", "name": "Hero" }
+      ]
+    },
+    "spacing": {
+      "units": ["px", "rem", "em", "%", "vw"]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--wp--preset--color--lumia-white)",
+      "text": "var(--wp--preset--color--lumia-ink)"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--lumia-sans)",
+      "fontSize": "var(--wp--preset--font-size--medium)",
+      "lineHeight": "1.6"
+    },
+    "elements": {
+      "link": {
+        "color": {
+          "text": "var(--wp--preset--color--lumia-electric)"
+        },
+        ":hover": {
+          "color": {
+            "text": "var(--wp--preset--color--lumia-electric-dark)"
+          }
+        }
+      },
+      "heading": {
+        "color": {
+          "text": "var(--wp--preset--color--lumia-navy)"
+        },
+        "typography": {
+          "fontWeight": "700",
+          "lineHeight": "1.2"
+        }
+      },
+      "button": {
+        "color": {
+          "background": "var(--wp--preset--color--lumia-electric)",
+          "text": "var(--wp--preset--color--lumia-white)"
+        },
+        "border": {
+          "radius": "10px"
+        },
+        "typography": {
+          "fontWeight": "600"
+        },
+        ":hover": {
+          "color": {
+            "background": "var(--wp--preset--color--lumia-electric-dark)",
+            "text": "var(--wp--preset--color--lumia-white)"
+          }
+        }
+      }
+    }
+  }
+}

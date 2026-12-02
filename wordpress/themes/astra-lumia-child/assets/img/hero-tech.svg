@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 760" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1600" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="55%" stop-color="#111C33"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1180 260) rotate(135) scale(520)">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1360 560) rotate(90) scale(340)">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="screen" x1="940" y1="150" x2="1440" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="50%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="760" fill="url(#bg)"/>
+  <rect width="1600" height="760" fill="url(#glow1)"/>
+  <rect width="1600" height="760" fill="url(#glow2)"/>
+  <!-- Sutil grilla tecnológica -->
+  <g stroke="#94A3B8" stroke-opacity="0.08" stroke-width="1">
+    <path d="M0 160H1600M0 320H1600M0 480H1600M0 640H1600"/>
+    <path d="M240 0V760M480 0V760M720 0V760M960 0V760M1200 0V760M1440 0V760"/>
+  </g>
+  <!-- Silueta minimalista de laptop y smartphone (lado derecho) -->
+  <g opacity="0.92">
+    <rect x="935" y="155" width="490" height="320" rx="22" fill="#0F172A" stroke="#334155" stroke-width="3"/>
+    <rect x="955" y="175" width="450" height="280" rx="12" fill="url(#screen)" opacity="0.9"/>
+    <rect x="985" y="210" width="160" height="14" rx="7" fill="#FFFFFF" opacity="0.85"/>
+    <rect x="985" y="238" width="240" height="10" rx="5" fill="#E2E8F0" opacity="0.55"/>
+    <rect x="985" y="275" width="120" height="130" rx="12" fill="#0B1220" opacity="0.35"/>
+    <rect x="1120" y="275" width="120" height="130" rx="12" fill="#0B1220" opacity="0.35"/>
+    <rect x="1255" y="275" width="120" height="130" rx="12" fill="#0B1220" opacity="0.35"/>
+    <path d="M885 488H1475C1484 488 1490 494 1488 502L1478 514C1474 519 1468 522 1460 522H900C892 522 886 519 882 514L872 502C870 494 876 488 885 488Z" fill="#1E293B" stroke="#475569" stroke-width="2"/>
+    <!-- Smartphone superpuesto -->
+    <rect x="1310" y="315" width="136" height="255" rx="26" fill="#0B1220" stroke="#64748B" stroke-width="3"/>
+    <rect x="1322" y="329" width="112" height="227" rx="18" fill="#172554"/>
+    <rect x="1354" y="340" width="48" height="6" rx="3" fill="#0B1220"/>
+    <circle cx="1378" cy="435" r="32" fill="#38BDF8" opacity="0.35"/>
+    <circle cx="1378" cy="435" r="16" fill="#38BDF8" opacity="0.85"/>
+  </g>
+</svg>

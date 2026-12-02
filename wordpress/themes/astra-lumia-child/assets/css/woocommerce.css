@@ -1,0 +1,379 @@
+/* ==========================================================================
+   Lumia Tech — WooCommerce Visual Layer (CSS-only, sin sobrescribir plantillas)
+   Compatible con WooCommerce Blocks, Mercado Pago, Yape y Plin
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. SHOP — Tarjetas de productos modernas y responsive
+   -------------------------------------------------------------------------- */
+body.lumia-tech-theme.woocommerce ul.products,
+body.lumia-tech-theme .wc-block-grid__products {
+  gap: var(--lumia-space-6);
+}
+
+body.lumia-tech-theme.woocommerce ul.products li.product,
+body.lumia-tech-theme .wc-block-grid__product {
+  background: var(--lumia-white);
+  border: 1px solid var(--lumia-border);
+  border-radius: var(--lumia-radius-lg);
+  padding: var(--lumia-space-4);
+  box-shadow: var(--lumia-shadow-xs);
+  transition: transform var(--lumia-transition), box-shadow var(--lumia-transition),
+    border-color var(--lumia-transition);
+  display: flex;
+  flex-direction: column;
+}
+
+body.lumia-tech-theme.woocommerce ul.products li.product:hover,
+body.lumia-tech-theme .wc-block-grid__product:hover {
+  transform: translateY(-4px);
+  border-color: rgba(37, 99, 235, 0.45);
+  box-shadow: var(--lumia-shadow-md);
+}
+
+body.lumia-tech-theme.woocommerce ul.products li.product a img,
+body.lumia-tech-theme .wc-block-grid__product-image img {
+  border-radius: var(--lumia-radius-md);
+  background: var(--lumia-surface);
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  padding: var(--lumia-space-3);
+  margin-bottom: var(--lumia-space-3);
+}
+
+body.lumia-tech-theme.woocommerce ul.products li.product .woocommerce-loop-product__title,
+body.lumia-tech-theme .wc-block-grid__product-title {
+  color: var(--lumia-navy);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: var(--lumia-space-2);
+}
+
+body.lumia-tech-theme.woocommerce ul.products li.product .price,
+body.lumia-tech-theme .wc-block-grid__product-price {
+  color: var(--lumia-navy);
+  font-size: 1.075rem;
+  font-weight: 700;
+  margin-bottom: var(--lumia-space-3);
+}
+
+body.lumia-tech-theme.woocommerce ul.products li.product .price del,
+body.lumia-tech-theme .wc-block-grid__product-price del {
+  color: var(--lumia-muted);
+  font-weight: 400;
+  font-size: 0.9rem;
+  margin-right: 0.35rem;
+}
+
+body.lumia-tech-theme.woocommerce ul.products li.product .price ins,
+body.lumia-tech-theme .wc-block-grid__product-price ins {
+  color: var(--lumia-electric);
+  text-decoration: none;
+  font-weight: 800;
+}
+
+body.lumia-tech-theme.woocommerce span.onsale,
+body.lumia-tech-theme .wc-block-grid__product-onsale {
+  background: var(--lumia-electric);
+  color: var(--lumia-white);
+  border: none;
+  border-radius: var(--lumia-radius-pill);
+  font-size: var(--lumia-text-xs);
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  min-height: auto;
+  min-width: auto;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+}
+
+body.lumia-tech-theme.woocommerce ul.products li.product .button,
+body.lumia-tech-theme .wc-block-grid__product-add-to-cart .wp-block-button__link {
+  margin-top: auto;
+  width: 100%;
+  text-align: center;
+  background: var(--lumia-navy);
+  color: var(--lumia-white);
+  border-radius: var(--lumia-btn-radius);
+  padding: 0.68rem 1rem;
+  font-weight: 600;
+  font-size: var(--lumia-text-sm);
+}
+
+body.lumia-tech-theme.woocommerce ul.products li.product .button:hover,
+body.lumia-tech-theme .wc-block-grid__product-add-to-cart .wp-block-button__link:hover {
+  background: var(--lumia-electric);
+  color: var(--lumia-white);
+}
+
+/* --------------------------------------------------------------------------
+   2. PRODUCT — Ficha de producto consistente
+   -------------------------------------------------------------------------- */
+body.lumia-tech-theme.single-product div.product .woocommerce-product-gallery {
+  background: var(--lumia-surface);
+  border: 1px solid var(--lumia-border);
+  border-radius: var(--lumia-radius-lg);
+  padding: var(--lumia-space-4);
+}
+
+body.lumia-tech-theme.single-product div.product .product_title {
+  color: var(--lumia-navy);
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  margin-bottom: var(--lumia-space-3);
+}
+
+body.lumia-tech-theme.single-product div.product p.price {
+  color: var(--lumia-navy);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+body.lumia-tech-theme.single-product div.product p.price ins {
+  color: var(--lumia-electric);
+  text-decoration: none;
+}
+
+body.lumia-tech-theme.single-product div.product p.stock.in-stock {
+  display: inline-block;
+  background: var(--lumia-success-bg);
+  color: var(--lumia-success);
+  font-size: var(--lumia-text-xs);
+  font-weight: 700;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--lumia-radius-pill);
+}
+
+body.lumia-tech-theme.single-product div.product p.stock.out-of-stock {
+  display: inline-block;
+  background: var(--lumia-danger-bg);
+  color: var(--lumia-danger);
+  font-size: var(--lumia-text-xs);
+  font-weight: 700;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--lumia-radius-pill);
+}
+
+body.lumia-tech-theme.single-product div.product form.cart .single_add_to_cart_button {
+  background: var(--lumia-electric);
+  color: var(--lumia-white);
+  border-radius: var(--lumia-btn-radius);
+  padding: 0.85rem 1.75rem;
+  font-weight: 700;
+  box-shadow: var(--lumia-shadow-electric);
+}
+
+body.lumia-tech-theme.single-product div.product form.cart .single_add_to_cart_button:hover {
+  background: var(--lumia-electric-hover);
+}
+
+body.lumia-tech-theme.single-product div.product .woocommerce-tabs ul.tabs li.active {
+  border-bottom: 2px solid var(--lumia-electric);
+}
+
+/* --------------------------------------------------------------------------
+   3. CART — Estilos para WooCommerce Cart Blocks (sin alterar bloques)
+   -------------------------------------------------------------------------- */
+body.lumia-tech-theme .wp-block-woocommerce-cart .wc-block-cart__main,
+body.lumia-tech-theme .wp-block-woocommerce-cart .wc-block-cart__sidebar {
+  background: var(--lumia-white);
+  border: 1px solid var(--lumia-border);
+  border-radius: var(--lumia-radius-lg);
+  padding: var(--lumia-space-6);
+  box-shadow: var(--lumia-shadow-xs);
+}
+
+body.lumia-tech-theme .wp-block-woocommerce-cart .wc-block-cart__sidebar {
+  background: var(--lumia-surface);
+}
+
+body.lumia-tech-theme .wp-block-woocommerce-cart .wc-block-cart__submit-button {
+  background: var(--lumia-electric);
+  color: var(--lumia-white);
+  border-radius: var(--lumia-btn-radius);
+  font-weight: 700;
+  padding: 0.9rem 1.4rem;
+  box-shadow: var(--lumia-shadow-electric);
+}
+
+body.lumia-tech-theme .wp-block-woocommerce-cart .wc-block-cart__submit-button:hover {
+  background: var(--lumia-electric-hover);
+}
+
+/* --------------------------------------------------------------------------
+   4. CHECKOUT — Solo estilos visuales sobre Checkout Blocks
+      Conserva intactos todos los bloques y widgets de Mercado Pago / Yape / Plin
+   -------------------------------------------------------------------------- */
+body.lumia-tech-theme .wp-block-woocommerce-checkout .wc-block-checkout__main {
+  background: var(--lumia-white);
+  border: 1px solid var(--lumia-border);
+  border-radius: var(--lumia-radius-lg);
+  padding: var(--lumia-space-6);
+  box-shadow: var(--lumia-shadow-xs);
+}
+
+body.lumia-tech-theme .wp-block-woocommerce-checkout .wc-block-checkout__sidebar {
+  background: var(--lumia-surface);
+  border: 1px solid var(--lumia-border);
+  border-radius: var(--lumia-radius-lg);
+  padding: var(--lumia-space-6);
+}
+
+body.lumia-tech-theme .wp-block-woocommerce-checkout .wc-block-components-text-input input,
+body.lumia-tech-theme .wp-block-woocommerce-checkout .wc-block-components-combobox input,
+body.lumia-tech-theme .wp-block-woocommerce-checkout select {
+  border: 1px solid var(--lumia-border-strong);
+  border-radius: var(--lumia-radius-sm);
+  background-color: var(--lumia-white);
+  color: var(--lumia-ink);
+}
+
+body.lumia-tech-theme .wp-block-woocommerce-checkout .wc-block-components-text-input input:focus,
+body.lumia-tech-theme .wp-block-woocommerce-checkout select:focus {
+  border-color: var(--lumia-electric);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+  outline: none;
+}
+
+body.lumia-tech-theme .wp-block-woocommerce-checkout .wc-block-components-checkout-place-order-button {
+  background: var(--lumia-electric);
+  color: var(--lumia-white);
+  border-radius: var(--lumia-btn-radius);
+  font-weight: 700;
+  padding: 0.95rem 1.5rem;
+  box-shadow: var(--lumia-shadow-electric);
+}
+
+body.lumia-tech-theme .wp-block-woocommerce-checkout .wc-block-components-checkout-place-order-button:hover {
+  background: var(--lumia-electric-hover);
+}
+
+/* --------------------------------------------------------------------------
+   5. MY ACCOUNT — Navegación, pedidos y formularios
+   -------------------------------------------------------------------------- */
+body.lumia-tech-theme.woocommerce-account .woocommerce {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: var(--lumia-space-8);
+  align-items: start;
+}
+
+body.lumia-tech-theme.woocommerce-account .woocommerce-MyAccount-navigation {
+  width: 100%;
+  float: none;
+  background: var(--lumia-surface);
+  border: 1px solid var(--lumia-border);
+  border-radius: var(--lumia-radius-lg);
+  padding: var(--lumia-space-4);
+}
+
+body.lumia-tech-theme.woocommerce-account .woocommerce-MyAccount-navigation ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+body.lumia-tech-theme.woocommerce-account .woocommerce-MyAccount-navigation li a {
+  display: block;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--lumia-radius-sm);
+  color: var(--lumia-ink-secondary);
+  font-weight: 600;
+  font-size: var(--lumia-text-sm);
+  text-decoration: none;
+}
+
+body.lumia-tech-theme.woocommerce-account .woocommerce-MyAccount-navigation li a:hover {
+  background: var(--lumia-surface-alt);
+  color: var(--lumia-navy);
+}
+
+body.lumia-tech-theme.woocommerce-account .woocommerce-MyAccount-navigation li.is-active a {
+  background: var(--lumia-electric);
+  color: var(--lumia-white);
+}
+
+body.lumia-tech-theme.woocommerce-account .woocommerce-MyAccount-content {
+  width: 100%;
+  float: none;
+  background: var(--lumia-white);
+  border: 1px solid var(--lumia-border);
+  border-radius: var(--lumia-radius-lg);
+  padding: var(--lumia-space-6);
+  box-shadow: var(--lumia-shadow-xs);
+}
+
+body.lumia-tech-theme.woocommerce-account table.woocommerce-orders-table {
+  border: 1px solid var(--lumia-border);
+  border-radius: var(--lumia-radius-md);
+  overflow: hidden;
+}
+
+body.lumia-tech-theme.woocommerce-account table.woocommerce-orders-table thead th {
+  background: var(--lumia-surface);
+  color: var(--lumia-navy);
+  font-size: var(--lumia-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+body.lumia-tech-theme.woocommerce-account form.login,
+body.lumia-tech-theme.woocommerce-account form.register,
+body.lumia-tech-theme.woocommerce-account .woocommerce-EditAccountForm,
+body.lumia-tech-theme.woocommerce-account .woocommerce-address-fields {
+  background: var(--lumia-white);
+  border: 1px solid var(--lumia-border);
+  border-radius: var(--lumia-radius-lg);
+  padding: var(--lumia-space-6);
+}
+
+body.lumia-tech-theme.woocommerce-account .woocommerce-Input,
+body.lumia-tech-theme.woocommerce-account input.input-text {
+  border: 1px solid var(--lumia-border-strong);
+  border-radius: var(--lumia-radius-sm);
+  padding: 0.65rem 0.85rem;
+}
+
+body.lumia-tech-theme.woocommerce-account .woocommerce-Input:focus,
+body.lumia-tech-theme.woocommerce-account input.input-text:focus {
+  border-color: var(--lumia-electric);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+  outline: none;
+}
+
+body.lumia-tech-theme.woocommerce-account button.button,
+body.lumia-tech-theme.woocommerce-account a.button {
+  background: var(--lumia-electric);
+  color: var(--lumia-white);
+  border-radius: var(--lumia-btn-radius);
+  font-weight: 600;
+}
+
+body.lumia-tech-theme.woocommerce-account button.button:hover,
+body.lumia-tech-theme.woocommerce-account a.button:hover {
+  background: var(--lumia-electric-hover);
+  color: var(--lumia-white);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive WooCommerce (Tablet y Móvil)
+   -------------------------------------------------------------------------- */
+@media (max-width: 921px) {
+  body.lumia-tech-theme.woocommerce-account .woocommerce {
+    grid-template-columns: 1fr;
+    gap: var(--lumia-space-5);
+  }
+}
+
+@media (max-width: 767px) {
+  body.lumia-tech-theme .wp-block-woocommerce-cart .wc-block-cart__main,
+  body.lumia-tech-theme .wp-block-woocommerce-cart .wc-block-cart__sidebar,
+  body.lumia-tech-theme .wp-block-woocommerce-checkout .wc-block-checkout__main,
+  body.lumia-tech-theme .wp-block-woocommerce-checkout .wc-block-checkout__sidebar,
+  body.lumia-tech-theme.woocommerce-account .woocommerce-MyAccount-content {
+    padding: var(--lumia-space-4);
+  }
+}

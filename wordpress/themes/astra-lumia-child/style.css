@@ -1,0 +1,16 @@
+/*
+Theme Name:   Astra Lumia Child
+Theme URI:    https://github.com/TheSam21byte/project-lumia
+Description:  Tema hijo de Astra para Lumia Tech (Project Lumia). Sistema de diseño tecnológico moderno, minimalista y responsive compatible con WooCommerce Blocks, Mercado Pago/Yape y Lumia Chat.
+Author:       Project Lumia
+Template:     astra
+Version:      1.0.0
+Requires at least: 6.4
+Tested up to: 7.1.5
+Requires PHP: 8.0
+License:      GNU General Public License v2 or later
+License URI:  https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:  astra-lumia-child
+*/
+
+/* Los estilos del sistema de diseño se cargan de forma modular desde assets/css/ vía functions.php */

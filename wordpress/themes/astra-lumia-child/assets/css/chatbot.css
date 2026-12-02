@@ -1,0 +1,181 @@
+/* ==========================================================================
+   Tienda Lumia — Rediseño Visual del Widget Flotante "Lumia Chat"
+   Mantiene 100% intacta la lógica y seguridad del plugin lumia-chat
+   ========================================================================== */
+
+body.lumia-tech-theme .lumia-chat-floating {
+  right: 20px;
+  bottom: 20px;
+  font-family: var(--lumia-font-sans);
+}
+
+/* Botón launcher moderno */
+body.lumia-tech-theme .lumia-chat-fab {
+  background: linear-gradient(135deg, var(--lumia-navy) 0%, var(--lumia-electric) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 12px 20px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  box-shadow: 0 12px 28px rgba(11, 18, 32, 0.28), 0 4px 12px rgba(37, 99, 235, 0.28);
+}
+
+body.lumia-tech-theme .lumia-chat-fab:hover,
+body.lumia-tech-theme .lumia-chat-fab:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(37, 99, 235, 0.38);
+}
+
+/* Ventana del chat elegante */
+body.lumia-tech-theme .lumia-chat-panel {
+  width: 390px;
+  height: 560px;
+  border-radius: 20px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 24px 60px rgba(11, 18, 32, 0.24);
+  background: var(--lumia-white);
+}
+
+body.lumia-tech-theme .lumia-chat-header {
+  padding: 16px 18px;
+  background: linear-gradient(135deg, var(--lumia-navy) 0%, #162a52 100%);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+body.lumia-tech-theme .lumia-chat-avatar {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, var(--lumia-cyan) 0%, var(--lumia-electric) 100%);
+  color: var(--lumia-white);
+  font-size: 1rem;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+}
+
+body.lumia-tech-theme .lumia-chat-title {
+  font-size: 0.98rem;
+  letter-spacing: -0.01em;
+}
+
+body.lumia-tech-theme .lumia-chat-subtitle {
+  font-size: 0.76rem;
+  color: #cbd5e1;
+}
+
+/* Área de mensajes y burbujas */
+body.lumia-tech-theme .lumia-chat-messages {
+  padding: 16px;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  gap: 12px;
+}
+
+body.lumia-tech-theme .lumia-msg {
+  padding: 11px 14px;
+  border-radius: 16px;
+  font-size: 0.895rem;
+  line-height: 1.5;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+body.lumia-tech-theme .lumia-msg--user {
+  background: linear-gradient(135deg, var(--lumia-electric) 0%, var(--lumia-electric-hover) 100%);
+  color: var(--lumia-white);
+  border-bottom-right-radius: 5px;
+}
+
+body.lumia-tech-theme .lumia-msg--bot {
+  background: var(--lumia-white);
+  color: var(--lumia-ink);
+  border: 1px solid var(--lumia-border);
+  border-bottom-left-radius: 5px;
+}
+
+/* Tarjetas de productos dentro del chat */
+body.lumia-tech-theme .lumia-product-card {
+  border-radius: 14px;
+  border: 1px solid var(--lumia-border);
+  padding: 12px 14px;
+  box-shadow: var(--lumia-shadow-xs);
+}
+
+body.lumia-tech-theme .lumia-product-link {
+  color: var(--lumia-electric);
+}
+
+/* Chips de sugerencias rápidas (inyectados por lumia-ui.js) */
+.lumia-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 14px 4px;
+  background: var(--lumia-white);
+  border-top: 1px solid var(--lumia-border);
+}
+
+.lumia-quick-chip {
+  background: var(--lumia-surface);
+  color: var(--lumia-navy);
+  border: 1px solid var(--lumia-border);
+  border-radius: var(--lumia-radius-pill);
+  padding: 5px 11px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--lumia-transition), border-color var(--lumia-transition),
+    color var(--lumia-transition);
+}
+
+.lumia-quick-chip:hover,
+.lumia-quick-chip:focus-visible {
+  background: var(--lumia-electric-soft);
+  border-color: var(--lumia-electric);
+  color: var(--lumia-electric);
+  outline: none;
+}
+
+/* Input y botón enviar modernos */
+body.lumia-tech-theme .lumia-chat-form {
+  padding: 10px 12px 12px;
+  gap: 8px;
+  background: var(--lumia-white);
+  border-top: none;
+}
+
+body.lumia-tech-theme .lumia-chat-input {
+  border-radius: var(--lumia-radius-pill);
+  border: 1px solid var(--lumia-border-strong);
+  padding: 10px 15px;
+  font-size: 0.895rem;
+  background: var(--lumia-surface);
+}
+
+body.lumia-tech-theme .lumia-chat-input:focus {
+  background: var(--lumia-white);
+  border-color: var(--lumia-electric);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+  outline: none;
+}
+
+body.lumia-tech-theme .lumia-chat-send {
+  border-radius: var(--lumia-radius-pill);
+  background: var(--lumia-electric);
+  padding: 10px 16px;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+body.lumia-tech-theme .lumia-chat-send:hover:not(:disabled) {
+  background: var(--lumia-electric-hover);
+}
+
+@media (max-width: 480px) {
+  body.lumia-tech-theme .lumia-chat-floating {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  body.lumia-tech-theme .lumia-chat-panel {
+    width: calc(100vw - 24px);
+    height: 74vh;
+    border-radius: 18px;
+  }
+}
